@@ -47,10 +47,13 @@ export default function ScrollNavigation() {
         style={{
           position: 'fixed',
           top: '14px',
-          left: '50%',
-          transform: 'translateX(-50%)',
+          left: 0,
+          right: 0,
+          display: 'flex',
+          justifyContent: 'center',
+          paddingInline: '0.75rem',
+          pointerEvents: 'none',
           zIndex: 50,
-          maxWidth: '94vw',
         }}
       >
         <div
@@ -60,12 +63,14 @@ export default function ScrollNavigation() {
             gap: '0.25rem',
             padding: '0.38rem 0.55rem',
             borderRadius: '999px',
-            background: 'rgba(255, 252, 249, 0.82)',
+            background: 'rgba(255, 252, 249, 0.85)',
             backdropFilter: 'blur(14px)',
             WebkitBackdropFilter: 'blur(14px)',
             border: '1px solid rgba(226, 178, 196, 0.42)',
             boxShadow: '0 10px 28px -10px rgba(158, 67, 95, 0.18)',
             overflowX: 'auto',
+            maxWidth: '100%',
+            pointerEvents: 'auto',
           }}
         >
           <span

@@ -3,6 +3,24 @@ import { Expand, Feather, RotateCcw, Sparkles, X } from 'lucide-react';
 import { useState } from 'react';
 import { LETTER_CONTENT } from '../data/content';
 
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.14,
+    },
+  },
+};
+
+const lineVariants = {
+  hidden: { opacity: 0, y: 12 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
 export default function LetterSection() {
   const [replayKey, setReplayKey] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -161,7 +179,11 @@ export default function LetterSection() {
             {LETTER_CONTENT.birthdayHeader}
           </p>
 
-          <div
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.05 }}
             style={{
               display: 'flex',
               flexDirection: 'column',
@@ -171,14 +193,7 @@ export default function LetterSection() {
             {LETTER_CONTENT.paragraphs.map((line, index) => (
               <motion.p
                 key={index}
-                initial={{ opacity: 0, y: 12, clipPath: 'inset(0 100% 0 0)' }}
-                whileInView={{ opacity: 1, y: 0, clipPath: 'inset(0 0% 0 0)' }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{
-                  duration: 0.85,
-                  delay: Math.min(index * 0.16, 1.3),
-                  ease: [0.22, 1, 0.36, 1],
-                }}
+                variants={lineVariants}
                 style={{
                   fontFamily: 'var(--font-script)',
                   fontSize:
@@ -191,7 +206,7 @@ export default function LetterSection() {
                 {line}
               </motion.p>
             ))}
-          </div>
+          </motion.div>
 
           {/* Handwritten Sign-Off */}
           <motion.div
@@ -266,6 +281,9 @@ export default function LetterSection() {
             }}
           >
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Birthday card full view"
               initial={{ scale: 0.92, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.94, opacity: 0 }}
